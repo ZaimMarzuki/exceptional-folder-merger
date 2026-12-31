@@ -1,0 +1,28 @@
+[package]
+name = "exceptional-folder-merger"
+version = "0.1.0"
+edition = "2024"
+description = "Merge folders and loose files into one target folder — a tiny native Rust desktop app with preview, conflict renaming and safe cleanup."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ZaimMarzuki/exceptional-folder-merger"
+readme = "README.md"
+
+[dependencies]
+egui = "0.38.1"
+eframe = { version = "0.38.1", default-features = false, features = [
+  "glow", "default_fonts", "system_fonts", "persistence", "accesskit", "clipboard", "links",
+] }
+rand = "0.10"
+raw-window-handle = "0.6.2"
+rfd = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage", "Win32_System_Ole",
+  "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+egui_kittest = { version = "0.38.1", features = ["eframe"] }
